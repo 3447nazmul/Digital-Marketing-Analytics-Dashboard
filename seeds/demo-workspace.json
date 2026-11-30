@@ -1,0 +1,27 @@
+{
+  "name": "Demo Bakery - Acme Bakes",
+  "slug": "demo-acme-bakes",
+  "currency": "USD",
+  "timezone": "UTC",
+  "monthly_budget_cents": 200000,
+  "brand_primary_hex": "#E85D00",
+  "brand_accent_hex": "#0F2A43",
+  "brand_logo_url": null,
+  "ai_data_consent": 0,
+  "goals": [
+    {
+      "channel": null,
+      "kpi_key": "cpl",
+      "operator": "lte",
+      "target_value": 2500,
+      "period": "monthly"
+    },
+    {
+      "channel": "meta_ads",
+      "kpi_key": "meta_cost_per_result",
+      "operator": "lte",
+      "target_value": 3000,
+      "period": "monthly"
+    }
+  ]
+}

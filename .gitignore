@@ -1,0 +1,10 @@
+node_modules/
+.env
+data/*.db
+data/*.db-*
+reports/*.pdf
+dist/
+coverage/
+*.log
+.DS_Store
+tests/e2e/.scratch/

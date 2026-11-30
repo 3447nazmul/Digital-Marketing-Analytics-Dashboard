@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@dmad/core": "workspace:*",
+    "node-cron": "^4.6.0"
+  },
+  "name": "@dmad/worker",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json"
+  },
+  "version": "0.1.0"
+}

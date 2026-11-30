@@ -1,0 +1,1 @@
+{"compilerOptions":{"noEmit":true,"types":["node"]},"exclude":["node_modules","dist"],"extends":"./tsconfig.base.json","include":["packages/*/src/**/*.ts","packages/*/drizzle.config.ts","packages/*/vitest.config.ts","tests/**/*.ts","vitest.config.ts"]}

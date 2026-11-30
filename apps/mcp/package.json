@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@dmad/core": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.0.0"
+  },
+  "name": "@dmad/mcp",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json"
+  },
+  "version": "0.1.0"
+}

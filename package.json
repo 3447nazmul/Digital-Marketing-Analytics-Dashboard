@@ -1,0 +1,25 @@
+{
+  "description": "Free, local-first marketing analytics dashboard for freelancers, small agencies, and small businesses. AI analysis, autonomous monitoring, MCP + REST API.",
+  "devDependencies": {
+    "@dmad/core": "workspace:*",
+    "@dmad/test-utils": "workspace:*",
+    "@types/node": "^26.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.0.0",
+    "@playwright/test": "^1.65.1",
+    "playwright": "^1.65.1"
+  },
+  "name": "digital-marketing-analytics-dashboard",
+  "packageManager": "pnpm@9.15.9",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r build",
+    "db:migrate": "tsx packages/core/src/db/migrate.ts",
+    "dev": "pnpm --filter @dmad/core dev",
+    "test": "vitest run",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

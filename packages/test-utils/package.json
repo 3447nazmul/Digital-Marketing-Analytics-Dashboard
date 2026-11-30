@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "@dmad/core": "workspace:*",
+    "better-sqlite3": "^13.0.0",
+    "drizzle-orm": "^0.45.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "^5.9.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "main": "src/index.ts",
+  "name": "@dmad/test-utils",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json"
+  },
+  "type": "module",
+  "types": "src/index.ts",
+  "version": "0.1.0"
+}
