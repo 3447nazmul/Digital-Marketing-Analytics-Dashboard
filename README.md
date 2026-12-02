@@ -48,11 +48,24 @@ pnpm install
 cp .env.example .env        # fill in only what you use; no secrets in git
 pnpm db:migrate             # creates data/dashboard.db
 pnpm test                   # unit tests (Vitest)
+pnpm test:e2e               # browser tests (Playwright; first run: npx playwright install chromium)
+pnpm build                  # typechecks every workspace package + builds the web app
 ```
 
-The web app (`apps/web`), worker (`apps/worker`), and MCP server
-(`apps/mcp`) land in later build parts. Until then, `pnpm dev` watches the
-shared core package for type errors.
+Run the three parts (each in its own terminal, from the repo root):
+
+```sh
+pnpm --filter @dmad/web dev       # dashboard UI at http://localhost:3000
+pnpm --filter @dmad/worker start  # autonomous scheduler (60s tick)
+pnpm --filter @dmad/mcp start -- --stdio   # MCP server, stdio transport
+#   HTTP instead: pnpm --filter @dmad/mcp start -- --http --port 3001
+```
+
+For production, build once (`pnpm build`), then `pnpm --filter @dmad/web start`
+serves the built dashboard; the worker and MCP server run the same
+`start` commands as above. Full rebuild-from-checkout steps, exact
+toolchain versions, and everything that lives outside this repo are in
+`HANDOVER.md` — start there if you are new to this codebase.
 
 ## Architecture overview
 
@@ -70,8 +83,9 @@ packages/
   test-utils/ Isolated test databases + deterministic fixtures
 seeds/       Demo data fixtures (90 days per channel, never mixed with real data)
 tests/       Unit, integration, and end-to-end (Playwright) suites
-docs/        architecture.md, rules.md (R1–R27), mcp-setup.md,
-             csv-templates.md, verification-report-template.md
+docs/        api.md, csv-templates.md, rules.md (R1–R27),
+             verification-report-template.md, neon-plan.md (the frozen
+             design plan this build follows)
 ```
 
 Key design rules (full list in `docs/rules.md`):
@@ -95,11 +109,14 @@ Key design rules (full list in `docs/rules.md`):
 
 ## Project status
 
-Built in parts P1–P11 (see the build plan). P1 (foundations: database,
-schemas, activity log, test harness) is complete and green. Each part ships
-only after its acceptance tests pass locally — there is no CI while the
-owner's GitHub account flag stands. See
-`docs/verification-report-template.md` for the sign-off record.
+Built in parts P1–P11 (see `docs/neon-plan.md`, the build plan). All
+eleven parts are complete: foundations, ingestion, KPIs, AI layer,
+reports, auth/API, UI, scheduler, MCP server, and the full test suites.
+Verified 2026-11-30: 486 unit tests green, 9 end-to-end browser tests
+green, `pnpm build` green. There is no CI while the owner's GitHub
+account flag stands — every part ships only after its acceptance tests
+pass locally. See `docs/verification-report-template.md` for the
+sign-off record and `HANDOVER.md` for the rebuild guide.
 
 ## Licence
 
