@@ -33,6 +33,11 @@ function parseArgs(argv: string[]): CliOptions {
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === '--') {
+      // End-of-options separator (pnpm passes it through): ignore it
+      // so `pnpm --filter @dmad/mcp start -- --stdio` works.
+      continue;
+    }
     if (arg === '--http') {
       options.mode = 'http';
     } else if (arg === '--stdio') {
